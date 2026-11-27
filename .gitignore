@@ -9,3 +9,14 @@ dbt/dbt_packages/
 *.parquet
 *.pdf
 *.docx
+
+# Credenciais (nunca no Git)
+*.json.key
+*credentials*.json
+*service-account*.json
+profiles.yml
+
+# Power BI: o cache contém os dados do relatório
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pbix
