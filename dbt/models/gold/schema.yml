@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: fato_acordos
+    description: Um registro por acordo, pronto para o Power BI.
+    columns:
+      - name: id_acordo
+        tests: [unique, not_null]
+      - name: valor_parcela_medio
+        description: Valor do acordo dividido pelo número de parcelas.

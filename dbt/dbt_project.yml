@@ -1,0 +1,15 @@
+name: plataforma_dados
+version: "1.0.0"
+profile: plataforma_dados
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+
+models:
+  plataforma_dados:
+    silver:
+      +schema: silver
+      +materialized: view
+    gold:
+      +schema: gold
+      +materialized: table

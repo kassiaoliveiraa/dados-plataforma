@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Dados crus carregados pela ingestão, sem alteração.
+    tables:
+      - name: cobranca_acordos
+        description: Acordos extraídos do sistema de cobrança.
+        loaded_at_field: carregado_em
+        freshness:
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 36, period: hour}

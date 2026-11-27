@@ -1,0 +1,18 @@
+# Copie para ~/.dbt/profiles.yml. Autenticação por conta de serviço/oauth, sem chave no repositório.
+plataforma_dados:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: meu-projeto
+      dataset: dev
+      location: southamerica-east1
+      threads: 4
+    prod:
+      type: bigquery
+      method: oauth
+      project: meu-projeto
+      dataset: prod
+      location: southamerica-east1
+      threads: 4

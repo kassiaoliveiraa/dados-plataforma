@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: silver_acordos
+    description: Acordos limpos e deduplicados, com o devedor pseudonimizado.
+    columns:
+      - name: id_acordo
+        description: Identificador único do acordo.
+        tests: [unique, not_null]
+      - name: id_devedor_hash
+        description: Devedor pseudonimizado (hash SHA-256), sem expor o identificador original.
+        tests: [not_null]
+      - name: valor_acordo
+        description: Valor total do acordo, em reais.
+        tests: [not_null]
