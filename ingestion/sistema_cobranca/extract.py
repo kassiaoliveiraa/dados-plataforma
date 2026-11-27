@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import argparse
+import logging
 import sys
 
 from ingestion.common.alertas import enviar_alerta
 from ingestion.common.bronze import gravar_bronze
 
 FONTE = "sistema_cobranca"
+
+logger = logging.getLogger(__name__)
 
 
 def buscar_acordos(data: str) -> list[dict]:
@@ -20,16 +23,21 @@ def buscar_acordos(data: str) -> list[dict]:
 
 
 def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", required=True, help="Data no formato AAAA-MM-DD")
+    parser.add_argument("--alertar", action="store_true", help="Envia alerta em caso de falha")
     args = parser.parse_args()
     try:
         acordos = buscar_acordos(args.data)
         caminho = gravar_bronze(acordos, FONTE, "acordos")
-        print(f"{len(acordos)} acordos gravados em {caminho}")
+        logger.info("%d acordos gravados em %s", len(acordos), caminho)
         return 0
     except Exception as erro:  # noqa: BLE001
-        enviar_alerta(f"falha na extração de {FONTE}: {type(erro).__name__}")
+        # Quando roda pelo run_pipeline, o alerta é enviado por ele, uma vez só.
+        logger.exception("falha na extração de %s", FONTE)
+        if args.alertar:
+            enviar_alerta(f"falha na extração de {FONTE}: {type(erro).__name__}")
         return 1
 
 
